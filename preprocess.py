@@ -63,7 +63,7 @@ def load_and_preprocess(filepath, seq_length=60):
     creates sequences, and saves as NumPy files.
     """
     # Load CSV, skip redundant second row
-    df = pd.read_csv("C:\\Users\\ankit\\OneDrive\\Desktop\\Capstone\\trial_05\\TCS_2020_present.csv", skiprows=[1])
+    df = pd.read_csv("TCS_2020_present.csv", skiprows=[1])
 
     # Ensure Date is datetime
     df['Date'] = pd.to_datetime(df['Date'])
@@ -75,8 +75,8 @@ def load_and_preprocess(filepath, seq_length=60):
     # Add technical indicators
     df = add_technical_indicators(df)
 
-    # Fill missing values
-    df = df.fillna(method='ffill')
+    # Fill missing values using forward fill
+    df = df.ffill()
 
     # Optionally, log-scale volume
     df['Volume'] = np.log1p(df['Volume'])
@@ -102,7 +102,7 @@ def load_and_preprocess(filepath, seq_length=60):
     return X, y, scaler
 
 if __name__ == "__main__":
-    filepath = "C:\\Users\\ankit\\OneDrive\\Desktop\\Capstone\\trial_05\\TCS_2020_present.csv"  # replace with your CSV path
+    filepath = "TCS_2020_present.csv"  # replace with your CSV path
     X, y, scaler = load_and_preprocess(filepath)
     print(f"Shape of X: {X.shape}")
     print(f"Shape of y: {y.shape}")

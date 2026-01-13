@@ -101,9 +101,12 @@ def backtest(model, X_seq, y_seq, prices):
 # Main
 # ------------------------------
 if __name__ == "__main__":
-    # File paths (update these to your local paths)
-    model_path = "C:\\Users\\ankit\\OneDrive\\Desktop\\Capstone\\trial_05\\lnn_final_model.pth"
-    csv_path = "C:\\Users\\ankit\\OneDrive\\Desktop\\Capstone\\trial_05\\TCS_2020_present.csv"
+    import os
+    
+    # Use relative paths - files should be in the project directory
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    model_path = os.path.join(script_dir, "lnn_final_model.pth")
+    csv_path = os.path.join(script_dir, "TCS_2020_present.csv")
 
     try:
         model = load_checkpoint(model_path)

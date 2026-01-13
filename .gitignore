@@ -24,12 +24,16 @@ wheels/
 venv/
 env/
 ENV/
+.venv/
+env.bak/
+venv.bak/
 
 # IDE
 .vscode/
 .idea/
 *.swp
 *.swo
+*.code-workspace
 
 # OS
 .DS_Store
@@ -37,9 +41,37 @@ Thumbs.db
 
 # Logs
 *.log
+logs/
 
 # Streamlit
 .streamlit/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Environment variables (IMPORTANT - contains secrets)
+.env
+.env.local
+.env.*.local
+
+# Secrets and credentials (NEVER commit these)
+secrets.json
+credentials.json
+*api_key*
+*apikey*
+
+# Scaler files (can be regenerated)
+scaler.pkl
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+
+# Test coverage
+.coverage
+htmlcov/
+.pytest_cache/
 
 # Model files (optional - uncomment if you want to exclude large model files)
 # *.pth
@@ -47,3 +79,7 @@ Thumbs.db
 
 # Data files (optional - uncomment if you want to exclude large CSV files)
 # *.csv
+
+# Preprocessed data (optional - can be regenerated)
+# X_preprocessed.npy
+# y_preprocessed.npy

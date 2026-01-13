@@ -70,8 +70,10 @@ class MLStrategy(bt.Strategy):
         self.data_open = self.datas[0].open
         self.data_volume = self.datas[0].volume
 
-        model_path = "C:\\Users\\ankit\\OneDrive\\Desktop\\Capstone\\trial_05\\lnn_final_model.pth"
-        scaler_path = "C:\\Users\\ankit\\OneDrive\\Desktop\\Capstone\\trial_05\\scaler.pkl"
+        # Use relative paths - files should be in the project directory
+        script_dir = os.path.dirname(os.path.abspath(__file__))
+        model_path = os.path.join(script_dir, "lnn_final_model.pth")
+        scaler_path = os.path.join(script_dir, "scaler.pkl")
 
         self.model, self.scaler = load_checkpoint_and_scaler(model_path, scaler_path)
 
@@ -165,7 +167,9 @@ class MLStrategy(bt.Strategy):
 # Main
 # ------------------------------
 if __name__ == "__main__":
-    csv_path = "C:\\Users\\ankit\\OneDrive\\Desktop\\Capstone\\trial_05\\TCS_2020_present.csv"
+    # Use relative path - file should be in the project directory
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    csv_path = os.path.join(script_dir, "TCS_2020_present.csv")
     df = pd.read_csv(csv_path, skiprows=[1])
     df["datetime"] = pd.date_range(start="2020-01-01", periods=len(df), freq="B")
     df = df[["datetime", "Open", "High", "Low", "Close", "Volume"]].copy()

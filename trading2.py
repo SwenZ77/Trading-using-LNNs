@@ -1,14 +1,18 @@
 # streamlit_app.py
+import os
 import streamlit as st
 import pandas as pd
 import torch
+import torch.nn as nn
 import time
 
 
 # -----------------------------
 # Load historical data
 # -----------------------------
-data = pd.read_csv("C:\\Users\\ankit\\OneDrive\\Desktop\\Capstone\\trial_05\\TCS_2020_present.csv")  # Make sure CSV has Date, Open, High, Low, Close, Volume
+# Use relative path - file should be in the project directory
+data_path = os.path.join(os.path.dirname(__file__), "TCS_2020_present.csv")
+data = pd.read_csv(data_path)  # Make sure CSV has Date, Open, High, Low, Close, Volume
 
 class StackedLTC(nn.Module):
     def __init__(self, input_dim, hidden_dims, output_dim):
@@ -27,8 +31,10 @@ class StackedLTC(nn.Module):
         return self.head(h)
 
 
-model = StackedLTC()
-model.load_state_dict(torch.load("C:\\Users\\ankit\\OneDrive\\Desktop\\Capstone\\trial_05\\lnn_final_model.pth", map_location=torch.device('cpu')))
+# Use relative path for model
+model_path = os.path.join(os.path.dirname(__file__), "lnn_final_model.pth")
+model = StackedLTC(input_dim=5, hidden_dims=[64, 64, 32], output_dim=3)
+model.load_state_dict(torch.load(model_path, map_location=torch.device('cpu')), strict=False)
 model.eval()
 
 

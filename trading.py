@@ -1,9 +1,14 @@
+import os
 import torch
 import torch.nn as nn
 import pandas as pd
 import requests
 from sklearn.preprocessing import MinMaxScaler
 import time
+from dotenv import load_dotenv
+
+# Load environment variables
+load_dotenv()
 
 # ------------------------------
 # Model Definition (same as before)
@@ -40,9 +45,15 @@ def load_checkpoint(model_path):
 # ------------------------------
 # Send Webhook to Tradetron
 # ------------------------------
-WEBHOOK_URL = "https://api.tradetron.tech/api?auth-token=ca3eabf0-7a4e-4f42-9cfc-046533a1ca17&key=api_buy&value=1"  # Replace with your Tradetron webhook
+# Get webhook URL from environment variable for security
+WEBHOOK_URL = os.getenv("TRADETRON_WEBHOOK_URL", "")
 
 def send_signal(symbol, action, qty):
+    """Send trading signal to Tradetron webhook."""
+    if not WEBHOOK_URL:
+        print("⚠️ TRADETRON_WEBHOOK_URL not set. Skipping signal.")
+        return None
+    
     payload = {
         "symbol": symbol,
         "action": action,
@@ -50,13 +61,15 @@ def send_signal(symbol, action, qty):
     }
     r = requests.post(WEBHOOK_URL, json=payload)
     print(f"📤 Signal sent: {payload} | Response: {r.status_code}")
+    return r
 
 # ------------------------------
 # Trading Loop
 # ------------------------------
 if __name__ == "__main__":
-    model_path = r"C:\Users\ankit\OneDrive\Desktop\Capstone\trial_05\lnn_final_model.pth"
-    csv_path = r"C:\Users\ankit\OneDrive\Desktop\Capstone\trial_05\TCS_2020_present.csv"
+    # Use relative paths - files should be in the project directory
+    model_path = os.path.join(os.path.dirname(__file__), "lnn_final_model.pth")
+    csv_path = os.path.join(os.path.dirname(__file__), "TCS_2020_present.csv")
 
     model = load_checkpoint(model_path)
     scaler = MinMaxScaler()
